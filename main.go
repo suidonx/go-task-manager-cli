@@ -30,6 +30,10 @@ func main() {
 	done := flag.Int("done", 0, "タスクを完了する")
 	flag.Parse()
 
+	if flag.NFlag() != 1 || flag.NArg() != 0 {
+		log.Fatal("Invalid arguments")
+	}
+
 	var tasks []task
 	if err := json.Unmarshal(data, &tasks); err != nil {
 		log.Fatalf("Failed to unmarshal tasks: %v", err)
