@@ -39,7 +39,12 @@ func main() {
 		log.Fatalf("Failed to unmarshal tasks: %v", err)
 	}
 
-	id := len(tasks) + 1
+	maxID := 0
+	for _, task := range tasks {
+		maxID = max(task.ID, maxID)
+	}
+	id := maxID + 1
+
 	switch {
 	case *add != "":
 		newTask := task{ID: id, Title: *add, Completed: false}
